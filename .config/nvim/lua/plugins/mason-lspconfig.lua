@@ -111,31 +111,6 @@ local function get_jdtls_config_path()
   return vim.fn.glob("$MASON/packages/jdtls/" .. config_dir)
 end
 
-local function get_jdtls_bundles()
-  local bundles = {}
-  local sources = {
-    vim.fn.glob("$MASON/packages/java-debug-adapter/extension/server/com.microsoft.java.debug.plugin-*.jar", nil, true),
-    vim.fn.glob("$MASON/packages/java-test/extension/server/*.jar", nil, true),
-  }
-  local excluded_bundles = {
-    "com.microsoft.java.test.runner-jar-with-dependencies.jar",
-    "jacocoagent.jar",
-  }
-
-  for _, source in ipairs(sources) do
-    vim.list_extend(bundles, source)
-  end
-
-  for i = #bundles, 1, -1 do
-    local filename = vim.fn.fnamemodify(bundles[i], ":t")
-    if vim.tbl_contains(excluded_bundles, filename) then
-      table.remove(bundles, i)
-    end
-  end
-
-  return bundles
-end
-
 local function get_jdtls_workspace(root_dir)
   local project_name = vim.fn.fnamemodify(root_dir, ":p:t")
   return vim.fn.stdpath("cache") .. "/jdtls-data/" .. project_name
@@ -166,7 +141,6 @@ local function get_jdtls_config(root_dir)
     on_attach = on_attach,
     root_dir = root_dir,
     settings = { java = {} },
-    init_options = { bundles = get_jdtls_bundles() },
   }
 end
 
@@ -174,7 +148,6 @@ return {
   {
     "mfussenegger/nvim-jdtls",
     ft = { "java" },
-    dependencies = { "mfussenegger/nvim-dap" },
     config = function()
       vim.api.nvim_create_autocmd("FileType", {
         pattern = "java",
@@ -186,7 +159,6 @@ return {
 
           local client = require("jdtls")
           client.start_or_attach(get_jdtls_config(root_dir))
-          client.setup_dap({ hotcodereplace = "auto" })
         end,
       })
     end,

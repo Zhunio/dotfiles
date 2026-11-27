@@ -17,7 +17,6 @@ return {
         "css-lsp",
         "emmet-language-server",
         "html-lsp",
-        "js-debug-adapter",
         "prettier",
         "tailwindcss-language-server",
         "typescript-language-server",
@@ -33,8 +32,6 @@ return {
     if has_java then
       vim.list_extend(ensure_installed, {
         "google-java-format",
-        "java-debug-adapter",
-        "java-test",
         "jdtls",
         "xmlformatter",
       })
