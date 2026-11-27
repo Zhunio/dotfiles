@@ -9,7 +9,10 @@ local function on_attach(_, bufnr)
 end
 
 local function extend(config)
-  return vim.tbl_deep_extend("force", { on_attach = on_attach }, config or {})
+  return vim.tbl_deep_extend("force", {
+    on_attach = on_attach,
+    capabilities = require("cmp_nvim_lsp").default_capabilities(),
+  }, config or {})
 end
 
 local function setup_lua()
@@ -140,6 +143,7 @@ local function get_jdtls_config(root_dir)
       "-data", get_jdtls_workspace(root_dir),
     },
     on_attach = on_attach,
+    capabilities = require("cmp_nvim_lsp").default_capabilities(),
     root_dir = root_dir,
     settings = { java = {} },
   }
