@@ -67,6 +67,7 @@ vim.keymap.set("i", "jj", "<Esc>")
 vim.keymap.set("i", "jk", "<Esc>")
 
 vim.keymap.set("n", "<leader>w", ":w<CR>", { desc = "Save file" })
+vim.keymap.set("n", "<leader>q", "<cmd>bdelete<CR>", { desc = "Buffer: Close" })
 vim.keymap.set("n", "<leader>R", ":checktime<CR>", { desc = "Reload file changed outside Neovim" })
 
 vim.keymap.set("v", "<", "<gv")
