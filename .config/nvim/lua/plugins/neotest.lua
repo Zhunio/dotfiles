@@ -17,7 +17,6 @@ return {
 			{ "<leader>twt", function() require("neotest").watch.toggle() end, desc = "Neotest: Watch Toggle" },
 		},
 		dependencies = {
-			"antoinemadec/FixCursorHold.nvim",
 			"rcasia/neotest-java",
 			"nvim-neotest/neotest-jest",
 		},

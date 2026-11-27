@@ -30,6 +30,19 @@ return {
 
 			require("tokyonight").setup({
 				style = "nightowl",
+				on_highlights = function(hl, colors)
+					hl.NeogitBranchHead = { fg = colors.red, bg = util.blend(colors.red, 0.18, colors.bg), bold = true }
+					hl.NeogitBranch = { fg = colors.orange, bg = util.blend(colors.orange, 0.18, colors.bg), bold = true }
+					hl.NeogitRemote = { fg = colors.orange, bg = util.blend(colors.orange, 0.18, colors.bg), bold = true }
+					hl.NeogitGraphAuthor = { fg = colors.fg_dark, bold = true }
+					hl.NeogitObjectId = { fg = colors.yellow, bold = true, italic = false }
+					hl.NeogitLogDate = { fg = colors.dark5 }
+					hl.NeogitLogMessage = { fg = colors.fg }
+					for _, name in ipairs({ "Red", "Yellow", "Blue", "Purple", "Cyan", "Green", "White", "Gray" }) do
+						hl["NeogitGraph" .. name] = { fg = "green1", bold = false }
+						hl["NeogitGraphBold" .. name] = { fg = "green1", bold = false }
+					end
+				end,
 				---@param c ColorScheme
 				on_colors = function(c)
 					c.diff.add = "#002800" -- delta plus-style

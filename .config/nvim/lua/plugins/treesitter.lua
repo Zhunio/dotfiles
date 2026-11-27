@@ -39,7 +39,6 @@ return {
 		}
 		local treesitter_filetypes = vim.list_extend(vim.deepcopy(ensure_installed), {
 			"copilot-chat",
-			"octo",
 		})
 
 		require("nvim-treesitter").setup({
@@ -48,7 +47,7 @@ return {
 
 		require("nvim-treesitter").install(ensure_installed)
 
-		vim.treesitter.language.register("markdown", { "octo", "copilot-chat" })
+		vim.treesitter.language.register("markdown", { "copilot-chat" })
 		vim.treesitter.language.register("terraform", "hcl")
 
 		vim.api.nvim_create_autocmd("FileType", {

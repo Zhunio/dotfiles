@@ -1,7 +1,7 @@
 return {
 	{
 		"MeanderingProgrammer/render-markdown.nvim",
-		ft = { "markdown", "octo", "copilot-chat" },
+		ft = { "markdown", "copilot-chat" },
 		config = function()
 			vim.api.nvim_create_autocmd("FileType", {
 				pattern = "markdown",

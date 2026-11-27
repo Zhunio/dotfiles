@@ -1,6 +1,6 @@
 return {
 	"esmuellert/codediff.nvim",
-	tag = "v2.49.2",
+	tag = "v4.0.8",
 	cmd = "CodeDiff",
 	opts = {
 		highlights = {
