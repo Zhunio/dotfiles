@@ -39,13 +39,23 @@ return {
 		}
 		local treesitter_filetypes = vim.list_extend(vim.deepcopy(ensure_installed), {
 			"copilot-chat",
+			"javascriptreact",
+			"typescriptreact",
+			"hcl",
 		})
 
-		require("nvim-treesitter").setup({
+		local treesitter = require("nvim-treesitter")
+		treesitter.setup({
 			install_dir = vim.fn.stdpath("data") .. "/nvim-treesitter",
 		})
 
-		require("nvim-treesitter").install(ensure_installed)
+		local installed = treesitter.get_installed("parsers")
+		local missing = vim.tbl_filter(function(parser)
+			return not vim.tbl_contains(installed, parser)
+		end, ensure_installed)
+		if #missing > 0 then
+			treesitter.install(missing)
+		end
 
 		vim.treesitter.language.register("markdown", { "copilot-chat" })
 		vim.treesitter.language.register("terraform", "hcl")
