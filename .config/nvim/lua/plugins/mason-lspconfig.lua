@@ -201,7 +201,9 @@ return {
         vim.lsp.enable("vue_ls")
       end
 
-      require("mason-lspconfig").setup({})
+      require("mason-lspconfig").setup({
+        automatic_enable = { exclude = { "jdtls" } },
+      })
     end,
   },
 }
