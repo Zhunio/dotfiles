@@ -34,7 +34,7 @@ return {
 					hl.NeogitBranchHead = { fg = colors.red, bg = util.blend(colors.red, 0.18, colors.bg), bold = true }
 					hl.NeogitBranch = { fg = colors.orange, bg = util.blend(colors.orange, 0.18, colors.bg), bold = true }
 					hl.NeogitRemote = { fg = colors.orange, bg = util.blend(colors.orange, 0.18, colors.bg), bold = true }
-					hl.NeogitGraphAuthor = { fg = colors.fg_dark, bold = true }
+					hl.NeogitGraphAuthor = { fg = colors.dark5, bold = true }
 					hl.NeogitObjectId = { fg = colors.yellow, bold = true, italic = false }
 					hl.NeogitLogDate = { fg = colors.dark5 }
 					hl.NeogitLogMessage = { fg = colors.fg }
