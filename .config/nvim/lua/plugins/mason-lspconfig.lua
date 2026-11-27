@@ -65,10 +65,11 @@ end
 
 local function setup_angular()
   vim.lsp.config("angularls", extend({
-    root_dir = function(fname)
-      local lspconfig = require("lspconfig")
-      local root = lspconfig.util.root_pattern("angular.json", "workspace.json")(fname)
-      return root or nil
+    root_dir = function(bufnr, on_dir)
+      local root = vim.fs.root(bufnr, { "angular.json", "workspace.json" })
+      if root then
+        on_dir(root)
+      end
     end,
   }))
 end
