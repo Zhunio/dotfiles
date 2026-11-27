@@ -9,7 +9,7 @@ return {
       { "gC", function() require('gitsigns').reset_hunk() end, desc = "GitSigns: Reset Hunk" },
       { "gs", function() require('gitsigns').stage_buffer() end, desc = "GitSigns: Stage Buffer" },
       { "gu", function() require('gitsigns').reset_buffer_index() end, desc = "GitSigns: Reset Buffer Index" },
-      { "gc", function() require('gitsigns').reset_buffer() end, desc = "GitSigns: Reset Buffer" },
+      { "<leader>gR", function() require('gitsigns').reset_buffer() end, desc = "GitSigns: Reset Buffer" },
       { "gj", function() require('gitsigns').next_hunk() end, desc = "GitSigns: Next Hunk" },
       { "gk", function() require('gitsigns').prev_hunk() end, desc = "GitSigns: Previous Hunk" },
       { "gK", function() require('gitsigns').preview_hunk() end, desc = "GitSigns: Preview Hunk" },
